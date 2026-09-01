@@ -9,14 +9,20 @@ import mongoose from "mongoose";
 import cors from "cors";
 const app = express();
 
-app.use(cors());
+// app.use(cors());
 app.use(bodyParser.json());
 
 app.use("/uploads/images", express.static(path.join('uploads', 'images')));
-
+app.use(express.static(path.join('public'))); //  this will basically serve the frotnend files
 
 app.use("/api/places", placesRoutes);
 app.use("/api/users", usersRoutes);
+
+app.use((req, resp, next) => {
+  // used to handle invalid routes by sending the index.html file so that the react router can handle the route
+  resp.sendFile(path.resolve(__dirname, 'public', 'index.html'));
+
+})
 
 app.use((req, resp, next) => {
   // This middleware will be executed if no route matches the incoming request
@@ -33,11 +39,11 @@ app.use((error, req, resp, next) => {
 
   }
   // This is an error handling middleware that will be executed if any of the previous middlewares throw an error
-  if (resp.headerSent) {
-    return next(error);
-  }
-  resp.status(error.code || 500);
-  resp.json({ message: error.message || "An unknown error occured!" });
+  // if (resp.headerSent) {
+  //   return next(error);
+  // }
+  // resp.status(error.code || 500);
+  // resp.json({ message: error.message || "An unknown error occured!" });
 });
 
 mongoose
