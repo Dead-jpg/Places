@@ -39,11 +39,12 @@ app.use((error, req, resp, next) => {
 
   }
   // This is an error handling middleware that will be executed if any of the previous middlewares throw an error
-  // if (resp.headerSent) {
-  //   return next(error);
-  // }
-  // resp.status(error.code || 500);
-  // resp.json({ message: error.message || "An unknown error occured!" });
+  if (resp.headerSent) {
+    return next(error);
+  }
+  const statusCode = typeof error.code === "number" && error.code >= 100 && error.code < 600 ? error.code : 500;
+  resp.status(statusCode);
+  resp.json({ message: error.message || "An unknown error occured!" });
 });
 
 mongoose
