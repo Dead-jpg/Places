@@ -2,6 +2,8 @@
 
 A full-stack MERN application where users can create an account, share places they love, and explore places shared by other people. Each place includes a title, description, address, and image, making it easy to discover and revisit interesting locations.
 
+**Project Live on**-https://places-finder-app-15.web.app/
+
 ## ✨ Features
 
 - **User Authentication** – Sign up and log in using email and password.
