@@ -9,7 +9,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 const app = express();
 
-// app.use(cors());
+app.use(cors());
 app.use(bodyParser.json());
 
 app.use("/uploads/images", express.static(path.join('uploads', 'images')));
@@ -47,7 +47,7 @@ app.use((error, req, resp, next) => {
 });
 
 mongoose
-  .connect(`mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@cluster0.yvhnobc.mongodb.net/${process.env.DB_NAME}?appName=Cluster0`)
+  .connect(`mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@cluster0.zlpffjq.mongodb.net/places`)
   .then(() => {
     app.listen(process.env.PORT || 3200);
   })
