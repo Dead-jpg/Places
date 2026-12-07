@@ -4,7 +4,6 @@ import { validationResult } from "express-validator";
 import mongoose, { mongo } from "mongoose";
 import Place from "../models/place.js";
 import User from "../models/user.js";
-import place from "../models/place.js";
 import fs from 'fs';
 
 const getPlaceById = async (req, resp, next) => {
@@ -143,7 +142,7 @@ const updatePlace = async (req, resp, next) => {
     )
     return next(error)
   }
-  if (place.creator.toString() !== req.userData.userId) { // req.userData is coming fron 
+  if (place.creator.toString() !== req.userData.userId) { // req.userData is coming from check-auth.js
     const error = new HttpError(
       "You are not allowed to acess this place",
       401
